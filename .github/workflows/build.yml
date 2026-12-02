@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# Publishing a release needs write; the release step is skipped for pull requests.
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -21,3 +26,21 @@ jobs:
         with:
           name: Yuno-apks
           path: app/build/outputs/apk/**/*.apk
+      - name: Publish release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)"
+          tag="v$version"
+          cp app/build/outputs/apk/release/app-release.apk Yuno.apk
+          cp app/build/outputs/apk/debug/app-debug.apk Yuno-debug.apk
+          notes="Yuno $version, built by GitHub Actions."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" Yuno.apk Yuno-debug.apk --clobber
+            gh release edit "$tag" --latest --notes "$notes"
+          else
+            gh release create "$tag" Yuno.apk Yuno-debug.apk --title "Yuno $version" --latest --notes "$notes"
+          fi
+          echo "Published $tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag"
