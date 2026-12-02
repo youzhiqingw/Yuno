@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shorts tab: shown instead of the feed when YouTube sent no Shorts at all. -->
+    <string name="shorts_none_offered">YouTube 现在没有提供 Shorts。</string>
+    <!-- Shorts tab: shown on a short that failed to load or play (under shorts_cant_play_title). -->
+    <string name="shorts_cant_play_now">这个 Short 现在无法播放。</string>
+    <!-- Shorts tab: bold heading over the reason a short failed. -->
+    <string name="shorts_cant_play_title">这个 Short 无法播放</string>
+    <!-- Shorts tab: button under a load error, pill-shaped, keep short. -->
+    <string name="shorts_try_again">重试</string>
+
+    <!-- Short notes shown at the bottom of the Shorts tab. -->
+    <string name="shorts_sign_in_to_like">登录后才能为 Short 点赞。</string>
+    <string name="shorts_like_failed">无法更新你的点赞。</string>
+    <string name="shorts_sign_in_to_subscribe">登录后才能订阅。</string>
+    <string name="shorts_subscription_failed">无法更新你的订阅。</string>
+    <string name="shorts_channel_unavailable">无法打开此频道。</string>
+
+    <!-- Accessibility labels (read by screen readers) of the Shorts glass bar's icon buttons. -->
+    <string name="shorts_back">返回</string>
+    <string name="shorts_like">赞</string>
+    <string name="shorts_comments">评论</string>
+    <string name="shorts_share">分享</string>
+    <string name="shorts_channel">频道</string>
+
+    <!-- Channel card over a short (228 dp wide card, one line each). -->
+    <string name="shorts_subscribe">订阅</string>
+    <string name="shorts_unsubscribe">取消订阅</string>
+    <string name="shorts_go_to_channel">前往频道</string>
+    <!-- Accessibility labels of the channel card's bell button. -->
+    <string name="shorts_bell_on">铃声已开：每个新视频。点按关闭</string>
+    <string name="shorts_bell_off">铃声：每个新视频都收到通知</string>
+</resources>

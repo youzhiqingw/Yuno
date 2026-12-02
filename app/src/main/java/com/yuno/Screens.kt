@@ -268,13 +268,13 @@ fun SubscriptionsScreen(
     if (!signedIn) {
         Box(Modifier.fillMaxSize()) {
             LazyColumn(state = listState, contentPadding = contentPadding.withTop(top)) {
-                item { LargePageTitle("Subscriptions", fontSize = LargePageTitleCompactFontSize) }
+                item { LargePageTitle(stringResource(R.string.ui_subscriptions_title), fontSize = LargePageTitleCompactFontSize) }
                 item {
                     EmptyState(
                         icon = SfIcons.Subscriptions,
-                        title = "Your subscriptions",
-                        body = "Sign in with Google to see new videos from the channels you follow.",
-                        action = { PillButton("Sign in with Google", onSignIn) },
+                        title = stringResource(R.string.ui_subscriptions_signed_out_title),
+                        body = stringResource(R.string.ui_subscriptions_signed_out_body),
+                        action = { PillButton(stringResource(R.string.ui_sign_in_with_google), onSignIn) },
                     )
                 }
             }
@@ -289,7 +289,7 @@ fun SubscriptionsScreen(
                 contentPadding.withTop(top),
                 onOpen,
                 header = {
-                    item(key = "page-title") { LargePageTitle("Subscriptions", fontSize = LargePageTitleCompactFontSize) }
+                    item(key = "page-title") { LargePageTitle(stringResource(R.string.ui_subscriptions_title), fontSize = LargePageTitleCompactFontSize) }
                     if (showStrip) {
                         item(key = "channels") {
                             SubscriptionsChannelStrip(channels = lib.channels) { ch ->
@@ -384,8 +384,8 @@ fun LibraryScreen(
             state = rememberScrollToTop(scrollToTop, listState),
             contentPadding = contentPadding.withTop(pageContentTop()),
         ) {
-            item(key = "page-title") { LargePageTitle("Library", fontSize = LargePageTitleCompactFontSize) }
-            item(key = "historyTitle") { SectionTitle("History") }
+            item(key = "page-title") { LargePageTitle(stringResource(R.string.ui_library_title), fontSize = LargePageTitleCompactFontSize) }
+            item(key = "historyTitle") { SectionTitle(stringResource(R.string.ui_history)) }
             item(key = "history") {
                 val history = if (signedIn) lib.history.videos else localHistory
                 when {
@@ -397,18 +397,18 @@ fun LibraryScreen(
                     }
                     signedIn && lib.history.loading -> HistorySkeletons()
                     else -> Text(
-                        if (signedIn) lib.history.error ?: "Nothing watched yet."
-                        else "Videos you watch on this phone show up here.",
+                        if (signedIn) lib.history.error ?: stringResource(R.string.ui_history_empty)
+                        else stringResource(R.string.ui_history_signed_out_body),
                         color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp,
                         modifier = Modifier.padding(horizontal = PageGutter),
                     )
                 }
             }
             if (signedIn) {
-                item(key = "playlistsTitle") { SectionTitle("Playlists") }
+                item(key = "playlistsTitle") { SectionTitle(stringResource(R.string.ui_playlists)) }
                 val pinned = listOf(
-                    PlaylistRef("WL", "Watch later", null, null),
-                    PlaylistRef("LL", "Liked videos", null, null),
+                    PlaylistRef("WL", stringResource(R.string.ui_watch_later), null, null),
+                    PlaylistRef("LL", stringResource(R.string.ui_liked_videos), null, null),
                 )
                 items((pinned + lib.playlists).chunked(2), key = { row -> row.joinToString { it.id } }) { row ->
                     Row(Modifier.padding(horizontal = PageGutter, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -420,13 +420,13 @@ fun LibraryScreen(
                 item(key = "signInNudge") {
                     Column(Modifier.padding(horizontal = PageGutter, vertical = 16.dp)) {
                         Text(
-                            "Sign in for Watch later, liked videos and playlists.",
+                            stringResource(R.string.ui_library_sign_in_line),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.SemiBold,
                         )
                         Spacer(Modifier.height(12.dp))
-                        PillButton("Sign in with Google", onSignIn)
+                        PillButton(stringResource(R.string.ui_sign_in_with_google), onSignIn)
                     }
                 }
             }
@@ -748,6 +748,7 @@ fun SearchTopAccessory(state: SearchState) {
             state.fieldFocused = it
             if (it) state.startTyping()
         },
+        placeholder = stringResource(R.string.ui_search_hint),
     )
 }
 
@@ -777,7 +778,7 @@ internal fun SearchBarField(
     onClear: () -> Unit,
     focusRequester: FocusRequester,
     onFocusChanged: (Boolean) -> Unit,
-    placeholder: String = "Search YouTube",
+    placeholder: String,
 ) {
     val c = MaterialTheme.colorScheme
     val glass = LocalLiquidGlassEnabled.current && isGlassSupported()
@@ -797,7 +798,7 @@ internal fun SearchBarField(
     ) {
         Icon(
             SfIcons.Search,
-            contentDescription = "Search",
+            contentDescription = stringResource(R.string.ui_search_title),
             tint = hint,
             modifier = Modifier
                 .size(32.dp)
@@ -835,7 +836,7 @@ internal fun SearchBarField(
                 Modifier.size(28.dp).clip(CircleShape).pressable(onClick = onClear),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(SfIcons.Close, "Clear", tint = hint, modifier = Modifier.size(18.dp))
+                Icon(SfIcons.Close, stringResource(R.string.ui_clear_search), tint = hint, modifier = Modifier.size(18.dp))
             }
         }
     }

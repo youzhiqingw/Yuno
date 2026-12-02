@@ -16,6 +16,10 @@
     <string name="live_chat_close">Close live chat</string>
     <string name="live_chat_hint">Say something…</string>
     <string name="live_chat_sign_in">Sign in to chat.</string>
+    <!-- Send button beside the live chat box. -->
+    <string name="live_chat_send">Send</string>
+    <!-- Shown when a live chat message couldn't be sent. -->
+    <string name="live_chat_send_failed">Couldn\'t send that.</string>
     <!-- Above the comment box while replying. %1$s = the name of the person replied to. -->
     <string name="comments_replying_to">Replying to %1$s</string>
     <!-- Accessibility label of the X that stops replying. -->

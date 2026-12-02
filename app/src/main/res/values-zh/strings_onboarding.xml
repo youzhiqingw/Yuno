@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- First-launch setup (Onboarding.kt): welcome, appearance, optional sign-in, ready. -->
+<resources>
+    <string name="onboarding_welcome_title">欢迎使用 Yuno</string>
+    <string name="onboarding_welcome_body">你的 YouTube，没有广告。</string>
+    <!-- The three feature cards on the welcome step. -->
+    <string name="onboarding_feature_ads_title">没有广告</string>
+    <string name="onboarding_feature_ads_body">播放 YouTube 上的任何内容，没有广告，也没有广告 SDK。</string>
+    <string name="onboarding_feature_audio_title">后台音频</string>
+    <string name="onboarding_feature_audio_body">锁屏或切换应用，声音继续播放。</string>
+    <string name="onboarding_feature_sync_title">可选的完整同步</string>
+    <string name="onboarding_feature_sync_body">登录后可同步首页、订阅、点赞和历史记录——也可以保持退出状态。</string>
+
+    <string name="onboarding_appearance_title">让它成为你的</string>
+    <string name="onboarding_appearance_body">选择一种外观。你可以随时在账号面板中更改。</string>
+
+    <string name="onboarding_signed_in_title">你已登录</string>
+    <string name="onboarding_connect_title">连接你的账号</string>
+    <string name="onboarding_sync_line">首页、订阅、历史记录和播放列表将在此手机上同步。</string>
+    <string name="onboarding_pitch_body">登录后可获取你的推荐、订阅、历史记录和播放列表。点赞、订阅、稍后观看和观看记录都会同步回你的账号。</string>
+    <!-- The Google terms warning on the sign-in step. -->
+    <string name="onboarding_google_warning">Google 将非官方应用视为违反其条款，可能会封禁使用它们的账号。使用一个备用 Google 账号可以避免影响你的主账号。</string>
+    <string name="onboarding_skip_hint">你可以跳过这一步——退出登录也能正常使用全部功能。</string>
+
+    <string name="onboarding_ready_title">一切就绪</string>
+    <string name="onboarding_ready_body">搜索、播放和排队视频。随时打开账号面板查看外观、Shorts 和 SponsorBlock。</string>
+
+    <!-- Bottom chrome of each step. -->
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_back">返回</string>
+    <string name="onboarding_next">下一步</string>
+    <!-- Accessibility label of the round button on the last step. -->
+    <string name="onboarding_get_started">开始使用</string>
+</resources>

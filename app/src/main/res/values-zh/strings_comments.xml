@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ── Comments ─────────────────────────────────────────────────────────── -->
+
+    <!-- Title of the comments card under the video and of the comments panel. -->
+    <string name="comments_title">评论</string>
+    <string name="comments_turned_off">此视频已关闭评论。</string>
+    <!-- Comments card, signed in, when the video has no comments yet. -->
+    <string name="comments_none_add_first">还没有评论。来发第一条吧。</string>
+    <string name="comments_none">还没有评论。</string>
+    <!-- Accessibility label of the panel's close (X) button. -->
+    <string name="comments_close">关闭评论</string>
+    <!-- Shown at the bottom of the comments panel instead of the comment box when signed out. -->
+    <string name="comments_sign_in_to_comment">登录后才能评论。</string>
+    <string name="live_chat">直播聊天</string>
+    <string name="live_chat_empty">还没有消息</string>
+    <string name="live_chat_close">关闭直播聊天</string>
+    <string name="live_chat_hint">说点什么…</string>
+    <string name="live_chat_sign_in">登录后才能聊天。</string>
+    <!-- Send button beside the live chat box. -->
+    <string name="live_chat_send">发送</string>
+    <!-- Shown when a live chat message couldn't be sent. -->
+    <string name="live_chat_send_failed">发送失败。</string>
+    <!-- Above the comment box while replying. %1$s = the name of the person replied to. -->
+    <string name="comments_replying_to">回复 %1$s</string>
+    <!-- Accessibility label of the X that stops replying. -->
+    <string name="comments_cancel_reply">取消回复</string>
+    <!-- Placeholder in the comment box. -->
+    <string name="comments_add_reply">添加回复…</string>
+    <string name="comments_add_comment">添加评论…</string>
+    <!-- Accessibility label of the send button (posts the comment). -->
+    <string name="comments_post">发布</string>
+    <!-- Accessibility label of the pin icon on a pinned comment. -->
+    <string name="comments_pinned">已置顶</string>
+    <!-- Accessibility labels of a comment's thumbs-up button. -->
+    <string name="comments_like">赞</string>
+    <string name="comments_unlike">取消赞</string>
+    <!-- Accessibility label of the heart the video's creator gave a comment. -->
+    <string name="comments_hearted">创作者点赞</string>
+    <!-- Small text button under a comment, keep short. -->
+    <string name="comments_reply">回复</string>
+    <!-- Text button that folds a comment's replies away. -->
+    <string name="comments_hide_replies">收起回复</string>
+    <!-- Text button that opens a comment's replies. %1$s = how many. -->
+    <plurals name="comments_replies">
+        <item quantity="other">%1$s 条回复</item>
+    </plurals>
+    <!-- Author shown on a comment the person just posted, until the page reloads. -->
+    <string name="comments_you">你</string>
+    <!-- Errors shown under the comment box. -->
+    <string name="comments_error_like">无法为该评论点赞。</string>
+    <string name="comments_error_post">无法发布你的评论。</string>
+    <string name="comments_error_cant_post">此视频已关闭评论，或无法发布评论。</string>
+    <string name="comments_error_reply_not_found">找不到要回复的评论。请重试。</string>
+    <string name="comments_error_like_not_found">找不到要点赞的评论。请重试。</string>
+    <string name="comments_error_not_accepted">YouTube 未接受该评论。</string>
+
+    <!-- ── Captions ─────────────────────────────────────────────────────────── -->
+
+    <!-- Title of the captions sheet and of the captions card in settings. -->
+    <string name="captions_title">字幕</string>
+    <!-- Title of the transcript panel and the button that opens it. -->
+    <string name="captions_transcript">文字稿</string>
+    <!-- Shown over the video while a translation model downloads. %1$s = a language name ("German"). -->
+    <string name="captions_downloading_language">正在下载 %1$s 用于翻译…</string>
+    <!-- Shown over the video while captions are being translated. %1$s = a language name. -->
+    <string name="captions_translating_into">正在翻译成%1$s…</string>
+    <!-- Error over the video / in the transcript. %1$s = a language name. -->
+    <string name="captions_error_download">无法下载 %1$s 用于翻译。</string>
+    <string name="captions_error_load">无法加载这些字幕。</string>
+    <!-- Note after a caption track's language in the list: captions YouTube made itself from speech. -->
+    <string name="captions_auto_generated">自动生成</string>
+    <!-- Short form of "auto-generated", in a small chip next to the transcript's title, keep short. -->
+    <string name="captions_auto">自动</string>
+    <!-- Notes after a translation language in the list. -->
+    <string name="captions_note_downloading">下载中…</string>
+    <!-- %1$s = the language translated from ("from English"). -->
+    <string name="captions_note_from">来自 %1$s</string>
+    <!-- The translation model still has to be downloaded; "MB" = megabytes. -->
+    <string name="captions_note_download_size">约 30 MB 下载量</string>
+    <!-- Section heading in the captions list (shown in capitals): the languages that are translated by the phone itself. -->
+    <string name="captions_translated_on_phone">在你的手机上翻译</string>
+    <!-- Row at the end of the captions list that shows every language. -->
+    <string name="captions_more_languages">更多语言</string>
+    <string name="captions_none">此视频没有字幕。</string>
+    <!-- Accessibility label of the check on the chosen row. -->
+    <string name="captions_selected">已选择</string>
+    <!-- Accessibility label of the transcript panel's close (X) button. -->
+    <string name="captions_close_transcript">关闭文字稿</string>
+    <string name="captions_no_transcript">此视频没有字幕，因此没有文字稿。</string>
+    <string name="captions_no_lines">还没有内容。</string>
+    <!-- Transcript search found nothing. %1$s = what was typed. -->
+    <string name="captions_nothing_matches">没有匹配「%1$s」的内容。</string>
+    <!-- Button that scrolls the transcript back to the line being said. -->
+    <string name="captions_back_to_now">回到当前</string>
+    <!-- Placeholder of the transcript's search field. -->
+    <string name="captions_search_transcript">搜索文字稿</string>
+    <!-- Accessibility label of the X that clears the search. -->
+    <string name="captions_clear_search">清除搜索</string>
+
+    <!-- Settings card (account sheet). -->
+    <string name="captions_settings_subtitle">选择一种语言，或在播放页关闭字幕</string>
+    <!-- A sample caption in the settings preview, shown as two lines over a picture: this is the first line… -->
+    <string name="captions_sample_line_1">字幕在视频上的</string>
+    <!-- …and this the second. Split the sentence about evenly. -->
+    <string name="captions_sample_line_2">显示效果就是这样。</string>
+    <!-- Setting label, then its choice chips. -->
+    <string name="captions_show">显示字幕</string>
+    <string name="captions_show_never">从不</string>
+    <string name="captions_show_always">始终</string>
+    <!-- Chip: show captions only when the video's language differs from the app's. %1$s = the app's language ("English"). -->
+    <string name="captions_show_foreign">当不是%1$s时</string>
+    <!-- Setting label: the style captions are drawn in. -->
+    <string name="captions_look">样式</string>
+    <string name="captions_look_Yuno" translatable="false">Yuno</string>
+    <!-- Caption style chips: a plain black box, white text with a black outline, and Android's own caption settings. -->
+    <string name="captions_look_classic">经典</string>
+    <string name="captions_look_outline">描边</string>
+    <string name="captions_look_system">跟随 Android</string>
+    <!-- Setting label: caption text size, then its chips. -->
+    <string name="captions_size">大小</string>
+    <string name="captions_size_small">小</string>
+    <string name="captions_size_medium">中</string>
+    <string name="captions_size_large">大</string>
+    <string name="captions_size_huge">超大</string>
+    <!-- Setting label over the downloaded translation languages (each with an X to delete it). -->
+    <string name="captions_kept_languages">此手机上已下载的翻译语言</string>
+    <!-- Accessibility label of a downloaded language's X. %1$s = the language. -->
+    <string name="captions_remove_language">移除 %1$s</string>
+</resources>

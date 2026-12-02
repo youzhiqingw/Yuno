@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Video player overlay (portrait "on the video" controls and fullscreen), quality/speed pickers, errors. -->
+
+    <!-- Small note under the loading spinner while YouTube runs a bot check on this connection. -->
+    <string name="video_bot_check_waiting">YouTube 正在检查此连接。正在重试…</string>
+
+    <!-- Accessibility labels of the round buttons on the video. -->
+    <string name="video_playback_speed">播放速度</string>
+    <string name="video_captions">字幕</string>
+    <string name="video_quality">画质</string>
+    <string name="video_pip">画中画</string>
+    <string name="video_next">下一个</string>
+    <string name="video_fullscreen">全屏</string>
+    <string name="video_exit_fullscreen">退出全屏</string>
+    <string name="video_play">播放</string>
+    <string name="video_pause">暂停</string>
+    <!-- Accessibility label of the check mark on the chosen row of a picker. -->
+    <string name="video_selected">已选择</string>
+
+    <!-- Message shown when picture-in-picture can't start because the user turned it off in Android's settings. -->
+    <string name="video_pip_off">Yuno 的画中画已在系统设置中关闭。</string>
+
+    <!-- Quality: automatic. Also the start of the quality pill on the video ("Auto · 720p"): small pill, keep short. -->
+    <string name="video_quality_auto">自动</string>
+    <!-- Subtitle of the Auto row in the quality sheet. -->
+    <string name="video_quality_auto_best">最高 1080p</string>
+    <!-- Appended to the Auto row's subtitle after " · "; %1$s = a resolution like "720p". -->
+    <string name="video_quality_auto_playing">正在播放 %1$s</string>
+    <!-- Under the quality sheet's title; %1$s = the format being played, like "1080p60 H.264". -->
+    <string name="video_quality_playing">正在播放 %1$s</string>
+    <!-- Quality tag for the lowest resolutions (240p and below). -->
+    <string name="video_quality_data_saver">省流量</string>
+    <!-- Quality tag for 1080p. -->
+    <string name="video_quality_full_hd">全高清</string>
+    <!-- Quality tags for the higher resolutions. -->
+    <string name="video_quality_hd">高清</string>
+    <string name="video_quality_qhd">QHD</string>
+    <string name="video_quality_4k">4K</string>
+
+    <!-- Title of the speed sheet. -->
+    <string name="video_speed">速度</string>
+
+    <!-- Headers of the small fullscreen picker cards, shown in CAPITALS (write them in capitals where the script has them). -->
+    <string name="video_drop_captions">字幕</string>
+    <string name="video_drop_quality">画质</string>
+    <string name="video_drop_speed">速度</string>
+
+    <!-- Captions card: row that turns captions off. -->
+    <string name="video_captions_off">关闭</string>
+    <!-- Captions card: small grey tags after a language name. -->
+    <string name="video_captions_tag_auto">自动</string>
+    <string name="video_captions_tag_downloading">下载中</string>
+    <string name="video_captions_tag_translated">已翻译</string>
+    <string name="video_captions_tag_download">下载</string>
+
+    <!-- Speed card: tag after 1× -->
+    <string name="video_speed_normal">正常</string>
+    <!-- Speed card: tag after a speed set on the ruler that isn't one of the presets. -->
+    <string name="video_speed_custom">自定义</string>
+    <!-- Speed card: row that keeps the speed for every video (toggle). -->
+    <string name="video_speed_every_video">所有视频</string>
+
+    <!-- SponsorBlock pill, small: %1$s = the segment kind ("sponsor", "intro", …). Keep short. -->
+    <string name="video_skip_segment">跳过 %1$s</string>
+    <!-- After an automatic skip: %1$s = length ("1:12"), %2$s = the segment kind ("sponsor"). -->
+    <string name="video_skipped_segment">已跳过 %1$s %2$s</string>
+    <!-- Button after the "Skipped …" note. -->
+    <string name="video_undo">撤销</string>
+
+    <!-- Button on the playback error panel. -->
+    <string name="video_try_again">重试</string>
+    <string name="video_open_in_youtube">在 YouTube 中打开</string>
+</resources>

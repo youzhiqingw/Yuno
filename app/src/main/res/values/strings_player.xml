@@ -17,6 +17,8 @@
     <string name="player_transcript">Transcript</string>
     <!-- Pill button in the player's action row: opens the "Save to playlist" sheet. Keep short. -->
     <string name="player_playlist">Playlist</string>
+    <!-- The Save pill before it is tapped (afterwards it reads "Saved"). Keep short. -->
+    <string name="player_save">Save</string>
     <!-- Accessibility labels of the action row's buttons. -->
     <string name="player_like">Like</string>
     <string name="player_dislike">Dislike</string>
@@ -31,7 +33,13 @@
     <string name="player_subscribe_failed">Couldn\'t update your subscription.</string>
     <!-- "Watch later" is YouTube's own playlist name. -->
     <string name="player_saved_watch_later">Saved to Watch later</string>
+    <string name="player_removed_watch_later">Removed from Watch later</string>
     <string name="player_watch_later_failed">Couldn\'t save to Watch later.</string>
+    <!-- Sign-in prompts behind the player's like / subscribe / save actions. -->
+    <string name="player_sign_in_to_like">Sign in to like videos.</string>
+    <string name="player_sign_in_to_subscribe">Sign in to subscribe.</string>
+    <string name="player_sign_in_to_save">Sign in to save videos.</string>
+    <string name="player_sign_in_to_save_playlist">Sign in to save to a playlist.</string>
     <!-- %1$s is a playlist's name. -->
     <string name="player_saved_to">Saved to %1$s</string>
     <!-- %1$s is a playlist's name. -->

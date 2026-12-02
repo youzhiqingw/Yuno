@@ -32,6 +32,10 @@
     <string name="video_quality_data_saver">Data saver</string>
     <!-- Quality tag for 1080p. -->
     <string name="video_quality_full_hd">Full HD</string>
+    <!-- Quality tags for the higher resolutions. -->
+    <string name="video_quality_hd">HD</string>
+    <string name="video_quality_qhd">QHD</string>
+    <string name="video_quality_4k">4K</string>
 
     <!-- Title of the speed sheet. -->
     <string name="video_speed">Speed</string>

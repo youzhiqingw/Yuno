@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The open player's bar (the tab bar turns into it): play, -10 / +10, the ⋮ key. -->
+    <!-- Accessibility labels of the bar's play button. -->
+    <string name="bar_play">播放</string>
+    <string name="bar_pause">暂停</string>
+    <!-- Accessibility labels of the bar's seek buttons. -->
+    <!-- Accessibility label of the ⋮ key that opens the card of tools. -->
+    <string name="bar_more_controls">更多控制</string>
+    <!-- Accessibility label of the ✕ the ⋮ key turns into. -->
+    <string name="bar_close">关闭</string>
+
+    <!-- Tool labels under 58 dp round buttons in one row (up to six): very small text, keep VERY short (~9 characters). -->
+    <string name="bar_tool_speed">速度</string>
+    <string name="bar_tool_quality">画质</string>
+    <!-- Picture-in-picture, abbreviated. -->
+    <string name="bar_tool_pip">PiP</string>
+    <string name="bar_tool_captions">字幕</string>
+    <string name="bar_tool_fullscreen">全屏</string>
+    <!-- Plays the next video. -->
+    <string name="bar_tool_next">下一个</string>
+
+    <!-- Title of the chapter list, and the accessibility label of the button that opens it. -->
+    <string name="bar_chapters">章节</string>
+    <!-- Above the chapter list: which chapter is playing, e.g. "3 of 12". -->
+    <string name="bar_chapter_position">%1$s / %2$s</string>
+    <!-- A chapter with no title: "Chapter 3". -->
+    <string name="bar_chapter_untitled">第 %1$s 章</string>
+
+    <!-- Quality list title. -->
+    <string name="bar_quality">画质</string>
+    <!-- The quality that picks itself from the connection. Short, shown on a small round button too. -->
+    <string name="bar_quality_auto">自动</string>
+    <!-- Next to the quality list's title: the quality playing now. %1$s = "720p". -->
+    <string name="bar_quality_playing">正在播放 %1$s</string>
+    <!-- After "Auto" in the quality list: the height it plays right now. %1$s = 720 (shown as "720p now"). -->
+    <string name="bar_quality_now">%1$sp（当前）</string>
+    <!-- Note after the lowest qualities (240p and below): uses little mobile data. -->
+    <string name="bar_quality_data_saver">省流量</string>
+    <!-- Accessibility label of the check on the chosen row of a list. -->
+    <string name="bar_selected">已选择</string>
+
+    <!-- Captions list title (next to an on/off switch). -->
+    <string name="bar_captions">字幕</string>
+    <!-- Section heading in the captions list, written in capitals: languages the phone translates the captions into. -->
+    <string name="bar_captions_translated">在你的手机上翻译</string>
+    <!-- Captions list row that shows every language. -->
+    <string name="bar_captions_more_languages">更多语言</string>
+    <!-- Captions list button that opens the full text of the video's captions. -->
+    <string name="bar_transcript">文字稿</string>
+
+    <!-- Message when the phone's settings don't allow picture-in-picture for the app. -->
+    <string name="bar_pip_off">Yuno 的画中画已在系统设置中关闭。</string>
+
+    <!-- Pill above the scrub preview: let go here to not jump. Short. -->
+    <string name="bar_cancel">取消</string>
+
+    <!-- Speed panel. Under the big speed number: whether the speed applies to every video or only this one. -->
+    <string name="bar_speed_every_video">所有视频</string>
+    <string name="bar_speed_this_video">仅此视频</string>
+    <!-- Checkbox: keep this speed for every video. -->
+    <string name="bar_speed_remember">所有视频记住该速度</string>
+    <!-- Under the checkbox: remembering ends when the speed is set back to normal (1×). -->
+    <string name="bar_speed_remember_note">直到你调回 1×</string>
+</resources>

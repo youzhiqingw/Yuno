@@ -134,7 +134,7 @@ class LiveChat(private val scope: CoroutineScope) {
         val text = draft.trim()
         if (text.isEmpty() || sending) return
         if (!Account.signedIn || channelId.isNullOrBlank()) {
-            sendError = "Sign in to chat."
+            sendError = str(R.string.live_chat_sign_in)
             return
         }
         if (text.length > 200) return
@@ -154,7 +154,7 @@ class LiveChat(private val scope: CoroutineScope) {
             }.onFailure { error ->
                 if (error is CancellationException) throw error
                 withContext(Dispatchers.Main) {
-                    if (videoId == id) { sending = false; sendError = "Couldn't send that." }
+                    if (videoId == id) { sending = false; sendError = str(R.string.live_chat_send_failed) }
                 }
             }
         }
@@ -415,7 +415,7 @@ private fun ChatComposer(chat: LiveChat, channelId: String?) {
                 },
             )
             Text(
-                "Send",
+                stringResource(R.string.live_chat_send),
                 color = if (chat.draft.isBlank() || chat.sending) c.onSurfaceVariant else c.primary,
                 fontWeight = FontWeight.Bold,
                 fontSize = 15.sp,

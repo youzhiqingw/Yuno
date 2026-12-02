@@ -42,6 +42,7 @@ object AppLanguage {
         Choice("ar", "العربية"),
         Choice("hi", "हिन्दी"),
         Choice("ja", "日本語"),
+        Choice("zh", "简体中文"),
     )
 
     private const val PREFS = "language"

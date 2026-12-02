@@ -93,7 +93,7 @@ class PlayerState(private val scope: CoroutineScope) {
                 syncFromPlayer()
                 if (failed != null && failed.first == current?.id) {
                     botCheck = failed.second is org.schabi.newpipe.extractor.exceptions.SignInConfirmNotBotException
-                    error = if (failed.second.message == "YouTube refused the stream") "YouTube refused the stream. Try again."
+                    error = if (failed.second.message == "YouTube refused the stream") str(R.string.player_error_refused)
                     else YouTube.friendlyError(failed.second)
                     isBuffering = false
                 }
@@ -336,7 +336,7 @@ class PlayerState(private val scope: CoroutineScope) {
                     known[item.id] = d.item
                     // Refresh the history row with title/thumb/duration from details.
                     WatchHistory.record(d.item)
-                    if (!d.playable) error = "No playable stream was found for this video."
+                    if (!d.playable) error = str(R.string.player_error_no_stream)
                     else if (startPlayback) startPlayback(d.item)
                 }
                 .onFailure {
@@ -405,7 +405,7 @@ class PlayerState(private val scope: CoroutineScope) {
         known[item.id] = item
         if (current == null || player.mediaItemCount == 0) { open(item, expand = false); return }
         player.addMediaItem(player.currentMediaItemIndex + 1, mediaItemFor(item))
-        actionMessage = "Playing next"
+        actionMessage = str(R.string.player_playing_next)
         continueIfEnded(player)
     }
 
@@ -422,7 +422,7 @@ class PlayerState(private val scope: CoroutineScope) {
         known[item.id] = item
         if (current == null || player.mediaItemCount == 0) { open(item, expand = false); return }
         player.addMediaItem(mediaItemFor(item))
-        actionMessage = "Added to queue"
+        actionMessage = str(R.string.player_added_to_queue)
         continueIfEnded(player)
     }
 
@@ -526,19 +526,19 @@ class PlayerState(private val scope: CoroutineScope) {
         }
 
     fun setLike(target: LikeStatus) {
-        if (!Account.signedIn) { actionMessage = "Sign in to like videos."; return }
+        if (!Account.signedIn) { actionMessage = str(R.string.player_sign_in_to_like); return }
         val id = current?.id ?: return
         val before = accountState ?: return
         val next = if (before.like == target) LikeStatus.None else target
         accountState = before.copy(like = next)
         scope.launch {
             runCatching { InnerTube.setLike(id, next) }
-                .onFailure { accountState = before; actionMessage = "Couldn't update your like." }
+                .onFailure { accountState = before; actionMessage = str(R.string.player_like_failed) }
         }
     }
 
     fun toggleSubscribe() {
-        if (!Account.signedIn) { actionMessage = "Sign in to subscribe."; return }
+        if (!Account.signedIn) { actionMessage = str(R.string.player_sign_in_to_subscribe); return }
         val before = accountState ?: return
         val channelId = before.channelId
             ?: details?.item?.channelUrl?.substringAfter("/channel/", "")?.takeIf { it.startsWith("UC") }
@@ -547,32 +547,32 @@ class PlayerState(private val scope: CoroutineScope) {
         accountState = before.copy(subscribed = subscribe, channelId = channelId)
         scope.launch {
             runCatching { InnerTube.setSubscribed(channelId, subscribe) }
-                .onFailure { accountState = before; actionMessage = "Couldn't update your subscription." }
+                .onFailure { accountState = before; actionMessage = str(R.string.player_subscribe_failed) }
         }
     }
 
     fun toggleWatchLater() {
-        if (!Account.signedIn) { actionMessage = "Sign in to save videos."; return }
+        if (!Account.signedIn) { actionMessage = str(R.string.player_sign_in_to_save); return }
         val id = current?.id ?: return
         val add = !inWatchLater
         inWatchLater = add
         scope.launch {
             runCatching { InnerTube.setInWatchLater(id, add) }
-                .onSuccess { actionMessage = if (add) "Saved to Watch later" else "Removed from Watch later" }
-                .onFailure { inWatchLater = !add; actionMessage = "Couldn't update Watch later."; Log.w(TAG, "watch later $id", it) }
+                .onSuccess { actionMessage = if (add) str(R.string.player_saved_watch_later) else str(R.string.player_removed_watch_later) }
+                .onFailure { inWatchLater = !add; actionMessage = str(R.string.player_watch_later_failed); Log.w(TAG, "watch later $id", it) }
         }
     }
 
     /** Long-press Save. Runs here, not in the sheet: closing the sheet would cancel its scope mid-request. */
     fun saveToWatchLater(video: VideoItem) {
-        if (!Account.signedIn) { actionMessage = "Sign in to save videos."; return }
+        if (!Account.signedIn) { actionMessage = str(R.string.player_sign_in_to_save); return }
         scope.launch {
             runCatching { InnerTube.setInWatchLater(video.id, true) }
                 .onSuccess {
                     if (current?.id == video.id) inWatchLater = true
-                    actionMessage = "Saved to Watch later"
+                    actionMessage = str(R.string.player_saved_watch_later)
                 }
-                .onFailure { actionMessage = "Couldn't save to Watch later."; Log.w(TAG, "watch later ${video.id}", it) }
+                .onFailure { actionMessage = str(R.string.player_watch_later_failed); Log.w(TAG, "watch later ${video.id}", it) }
         }
     }
 
@@ -585,10 +585,10 @@ class PlayerState(private val scope: CoroutineScope) {
         Dismissed.hide(video, channel)
         scope.launch {
             runCatching { InnerTube.sendFeedback(token) }
-                .onSuccess { actionMessage = if (channel) "Channel hidden from recommendations" else "Got it — we'll show fewer like this" }
+                .onSuccess { actionMessage = str(if (channel) R.string.player_channel_not_recommended else R.string.player_not_interested_done) }
                 .onFailure {
                     Dismissed.restore(video, channel)
-                    actionMessage = "Couldn't send feedback."
+                    actionMessage = str(R.string.player_feedback_failed)
                     Log.w(TAG, "feedback for ${video.id} (channel: $channel)", it)
                 }
         }
@@ -624,7 +624,7 @@ class PlayerState(private val scope: CoroutineScope) {
     private var choicesJob: Job? = null
 
     fun openPlaylists(video: VideoItem) {
-        if (!Account.signedIn) { actionMessage = "Sign in to save to a playlist."; return }
+        if (!Account.signedIn) { actionMessage = str(R.string.player_sign_in_to_save_playlist); return }
         playlistTarget = video
         playlistChoices = null
         playlistError = null
@@ -659,10 +659,10 @@ class PlayerState(private val scope: CoroutineScope) {
         mark(add)
         scope.launch {
             runCatching { InnerTube.setInPlaylist(choice.id, video.id, add) }
-                .onSuccess { actionMessage = if (add) "Saved to ${choice.title}" else "Removed from ${choice.title}" }
+                .onSuccess { actionMessage = if (add) str(R.string.player_saved_to, choice.title) else str(R.string.player_removed_from, choice.title) }
                 .onFailure {
                     mark(choice.contains)
-                    actionMessage = "Couldn't update ${choice.title}."
+                    actionMessage = str(R.string.player_playlist_update_failed, choice.title)
                     Log.w(TAG, "playlist ${choice.id} ${video.id}", it)
                 }
         }
@@ -677,9 +677,9 @@ class PlayerState(private val scope: CoroutineScope) {
                         val wl = list.takeWhile { it.id == "WL" }
                         wl + made + list.drop(wl.size)
                     }
-                    actionMessage = "Saved to $title"
+                    actionMessage = str(R.string.player_saved_to, title)
                 }
-                .onFailure { actionMessage = "Couldn't create the playlist."; Log.w(TAG, "create playlist", it) }
+                .onFailure { actionMessage = str(R.string.player_create_playlist_failed); Log.w(TAG, "create playlist", it) }
         }
     }
 
@@ -1036,9 +1036,9 @@ class PlayerState(private val scope: CoroutineScope) {
             }
             error = when (e.errorCode) {
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> "Lost the connection. Check your network and try again."
-                PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> "YouTube refused the stream. Try again."
-                else -> "This video couldn't be played."
+                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> str(R.string.player_error_connection)
+                PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> str(R.string.player_error_refused)
+                else -> str(R.string.player_error_unplayable)
             }
         }
     }

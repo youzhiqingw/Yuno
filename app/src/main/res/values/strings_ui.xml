@@ -13,6 +13,9 @@
     <string name="ui_watch_later">Watch later</string>
     <!-- Name of the account's built-in playlist of liked videos. -->
     <string name="ui_liked_videos">Liked videos</string>
+    <!-- The two layouts a list page can show; the top bar's layout button reads as the one a tap switches to. -->
+    <string name="ui_list">List</string>
+    <string name="ui_grid">Grid</string>
 
     <!-- ── Long-press options on a video ──────────────────────────────────── -->
     <string name="ui_play_next">Play next</string>
@@ -75,6 +78,8 @@
     <string name="ui_theme_wallpaper">Wallpaper</string>
     <!-- Accessibility label of the check on the selected theme. -->
     <string name="ui_selected">Selected</string>
+    <!-- Accessibility label of the badge on a verified channel. -->
+    <string name="ui_verified">Verified</string>
 
     <!-- ── Sign-in ────────────────────────────────────────────────────────── -->
     <!-- Accessibility label of the X that leaves the sign-in page. -->
@@ -103,9 +108,13 @@
     <string name="ui_library_title">Library</string>
     <string name="ui_library_signed_out_title">Your library</string>
     <string name="ui_library_signed_out_body">Sign in with Google for your history, Watch later, liked videos and playlists.</string>
+    <!-- Signed out, in place of the playlists section. -->
+    <string name="ui_library_sign_in_line">Sign in for Watch later, liked videos and playlists.</string>
     <!-- Section title in Library: videos watched. -->
     <string name="ui_history">History</string>
     <string name="ui_history_empty">Nothing watched yet.</string>
+    <!-- Signed out, under History in Library. -->
+    <string name="ui_history_signed_out_body">Videos you watch on this phone show up here.</string>
     <!-- Section title in Library. -->
     <string name="ui_playlists">Playlists</string>
     <string name="ui_playlist_empty_title">Nothing here yet</string>
@@ -219,4 +228,12 @@
         <item quantity="one">Forward %1$s second</item>
         <item quantity="other">Forward %1$s seconds</item>
     </plurals>
+
+    <!-- ── Stats lines (UiKit.kt / PlayerUi.kt): a count followed by what it counts ── -->
+    <!-- %1$s is a compact count from formatCount ("1.2M"). -->
+    <string name="stat_views">%1$s views</string>
+    <string name="stat_subscribers">%1$s subscribers</string>
+    <string name="stat_videos">%1$s videos</string>
+    <string name="stat_watching">%1$s watching</string>
+    <string name="stat_likes">%1$s likes</string>
 </resources>
