@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: '21'
       # This repo ships its own minimal gradle-wrapper.jar, which the official
       # gradle/actions/setup-gradle validator rejects. Cache Gradle by hand instead.
       - name: Cache Gradle
